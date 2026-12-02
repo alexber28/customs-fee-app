@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ESADout_CU xmlns="urn:eaeu:customs:ESADout_CU:5.24.0" DocumentModeID="1006107E">
+    <!-- Электронная копия декларации на товары (Республика Беларусь / ЕАЭС, Решение ЕЭК № 75) -->
+    <DeclarationHeader>
+        <CustomsOffice>{{CUSTOMS_OFFICE}}</CustomsOffice>
+        <RegistrationNumber>{{REG_NUMBER}}</RegistrationNumber>
+        <Box1_ProcedureCode>{{PROCEDURE_CODE}}</Box1_ProcedureCode>
+        <Box1_ProcedureName>{{PROCEDURE_NAME}}</Box1_ProcedureName>
+        <DeclarationStatus>{{STATUS_NAME}}</DeclarationStatus>
+        <CreatedAt>{{CREATED_AT}}</CreatedAt>
+        <SubmittedAt>{{SUBMITTED_AT}}</SubmittedAt>
+    </DeclarationHeader>
+
+    <Parties>
+        <Box2_Consignor>
+            <TaxIdentificationNumber>{{CONSIGNOR_TAX_ID}}</TaxIdentificationNumber>
+            <OrganizationName>{{CONSIGNOR_NAME}}</OrganizationName>
+            <CountryCode>{{CONSIGNOR_COUNTRY}}</CountryCode>
+            <Address>{{CONSIGNOR_ADDRESS}}</Address>
+        </Box2_Consignor>
+        <Box8_Consignee>
+            <TaxIdentificationNumber>{{CONSIGNEE_TAX_ID}}</TaxIdentificationNumber>
+            <OrganizationName>{{CONSIGNEE_NAME}}</OrganizationName>
+            <CountryCode>{{CONSIGNEE_COUNTRY}}</CountryCode>
+            <Address>{{CONSIGNEE_ADDRESS}}</Address>
+        </Box8_Consignee>
+        <Box14_54_Declarant>
+            <SpecialistFullName>{{DECLARANT_NAME}}</SpecialistFullName>
+        </Box14_54_Declarant>
+    </Parties>
+
+    <ShipmentAndValuation>
+        <Box5_TotalGoodsItems>{{TOTAL_ITEMS}}</Box5_TotalGoodsItems>
+        <Box6_TotalPackages>{{TOTAL_PACKAGES}}</Box6_TotalPackages>
+        <Box11_TradingCountry>{{TRADING_COUNTRY}}</Box11_TradingCountry>
+        <Box15_DispatchCountry>{{DISPATCH_COUNTRY}}</Box15_DispatchCountry>
+        <Box17_DestinationCountry>{{DESTINATION_COUNTRY}}</Box17_DestinationCountry>
+        <Box18_21_BorderTransport>{{TRANSPORT_INFO}}</Box18_21_BorderTransport>
+        <Box20_DeliveryTermsIncoterms>{{INCOTERMS}}</Box20_DeliveryTermsIncoterms>
+        <Box22_ContractCurrency>{{CURRENCY_CODE}}</Box22_ContractCurrency>
+        <Box22_TotalInvoiceAmount>{{TOTAL_INVOICE}}</Box22_TotalInvoiceAmount>
+        <Box23_ExchangeRateBYN>{{EXCHANGE_RATE}}</Box23_ExchangeRateBYN>
+        <BorderTransportCostsCurrency>{{TRANSPORT_COSTS}}</BorderTransportCostsCurrency>
+        <Box12_TotalCustomsValueBYN>{{TOTAL_CUSTOMS_VALUE_BYN}}</Box12_TotalCustomsValueBYN>
+    </ShipmentAndValuation>
+
+    <ESADout_GoodsShipment>
+        {{GOODS_ITEMS_XML}}
+    </ESADout_GoodsShipment>
+
+    <Box47_BoxB_CustomsPayments>
+        {{PAYMENTS_XML}}
+        <Summary>
+            <TotalCustomsFeesBYN>{{TOTAL_FEES_BYN}}</TotalCustomsFeesBYN>
+            <GrandTotalPayableBYN>{{TOTAL_PAYMENTS_BYN}}</GrandTotalPayableBYN>
+        </Summary>
+    </Box47_BoxB_CustomsPayments>
+
+    <BoxD_CustomsControl>
+        <InspectorFullName>{{INSPECTOR_NAME}}</InspectorFullName>
+        <DecisionStatus>{{STATUS_NAME}}</DecisionStatus>
+        <DecisionDate>{{DECIDED_AT}}</DecisionDate>
+        <InspectorComment>{{INSPECTOR_COMMENT}}</InspectorComment>
+    </BoxD_CustomsControl>
+</ESADout_CU>

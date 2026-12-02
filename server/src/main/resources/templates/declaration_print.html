@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Декларация на товары {{REG_NUMBER}}</title>
+    <style>
+        body { font-family: "Times New Roman", serif; font-size: 12px; color: #000; margin: 18px; background: #fff; }
+        h1 { font-size: 15px; text-align: center; text-transform: uppercase; margin: 0 0 8px 0; letter-spacing: 0.5px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        td, th { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+        .box-num { font-weight: bold; font-size: 10px; color: #222; display: block; margin-bottom: 2px; }
+        .val { font-family: "Courier New", monospace; font-size: 12px; font-weight: bold; }
+        .section-title { background: #eaeaea; font-weight: bold; text-align: center; font-size: 12px; padding: 4px; }
+        .right { text-align: right; }
+        @media print { body { margin: 5mm; } }
+    </style>
+</head>
+<body>
+<h1>ДЕКЛАРАЦИЯ НА ТОВАРЫ (РЕСПУБЛИКА БЕЛАРУСЬ / ЕАЭС)</h1>
+
+<table>
+    <tr>
+        <td style="width: 52%;" rowspan="2">
+            <span class="box-num">2 Отправитель / Экспортер</span>
+            <div class="val">{{CONSIGNOR_NAME}} (УНП/TaxID: {{CONSIGNOR_TAX_ID}})</div>
+            <div>{{CONSIGNOR_COUNTRY}}, {{CONSIGNOR_ADDRESS}}</div>
+        </td>
+        <td style="width: 20%;">
+            <span class="box-num">1 Декларация</span>
+            <div class="val">{{PROCEDURE_CODE}}</div>
+            <div>{{PROCEDURE_NAME}}</div>
+        </td>
+        <td style="width: 28%;">
+            <span class="box-num">А Регистрационный номер ДТ</span>
+            <div class="val">{{REG_NUMBER}}</div>
+            <div>Орган: {{CUSTOMS_OFFICE}}</div>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <span class="box-num">5 Всего товаров</span>
+            <div class="val">{{TOTAL_ITEMS}}</div>
+        </td>
+        <td>
+            <span class="box-num">6 Всего мест</span>
+            <div class="val">{{TOTAL_PACKAGES}}</div>
+        </td>
+    </tr>
+    <tr>
+        <td rowspan="2">
+            <span class="box-num">8 Получатель / Импортер</span>
+            <div class="val">{{CONSIGNEE_NAME}} (УНП/TaxID: {{CONSIGNEE_TAX_ID}})</div>
+            <div>{{CONSIGNEE_COUNTRY}}, {{CONSIGNEE_ADDRESS}}</div>
+        </td>
+        <td>
+            <span class="box-num">11 Торг. страна</span>
+            <div class="val">{{TRADING_COUNTRY}}</div>
+        </td>
+        <td>
+            <span class="box-num">12 Общая таможенная стоимость (BYN)</span>
+            <div class="val">{{TOTAL_CUSTOMS_VALUE_BYN}}</div>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <span class="box-num">15 Страна отпр.</span>
+            <span class="val">{{DISPATCH_COUNTRY}}</span>
+        </td>
+        <td>
+            <span class="box-num">17 Страна назн.</span>
+            <span class="val">{{DESTINATION_COUNTRY}}</span>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <span class="box-num">18 / 21 Транспортное средство на границе</span>
+            <div class="val">{{TRANSPORT_INFO}}</div>
+        </td>
+        <td>
+            <span class="box-num">20 Условия поставки</span>
+            <div class="val">{{INCOTERMS}}</div>
+        </td>
+        <td>
+            <span class="box-num">22 Валюта и общая сумма по счёту / 23 Курс НБ РБ</span>
+            <div class="val">{{CURRENCY_CODE}} {{TOTAL_INVOICE}} (Курс: {{EXCHANGE_RATE}})</div>
+            <div>Трансп. расходы: {{TRANSPORT_COSTS}} {{CURRENCY_CODE}}</div>
+        </td>
+    </tr>
+</table>
+
+<table>
+    <tr class="section-title">
+        <td colspan="8">СВЕДЕНИЯ О ТОВАРАХ (ГРАФЫ 31 – 45)</td>
+    </tr>
+    <tr>
+        <th>32 №</th>
+        <th>33 Код ТН ВЭД</th>
+        <th>31 Наименование и кол-во</th>
+        <th>34 Стр.</th>
+        <th>35 Брутто, кг</th>
+        <th>38 Нетто, кг</th>
+        <th>42 Цена ({{CURRENCY_CODE}})</th>
+        <th>45 Тамож. стоимость (BYN)</th>
+    </tr>
+    {{GOODS_ROWS_HTML}}
+</table>
+
+<table>
+    <tr class="section-title">
+        <td colspan="5">47 ИСЧИСЛЕНИЕ ПЛАТЕЖЕЙ / В ПОДРОБНОСТИ ПОДСЧЁТА</td>
+    </tr>
+    <tr>
+        <th>Товар</th>
+        <th>Вид (код платежа)</th>
+        <th>Основа начисления</th>
+        <th>Ставка</th>
+        <th>Сумма, BYN</th>
+    </tr>
+    {{PAYMENT_ROWS_HTML}}
+    <tr>
+        <td colspan="4" class="right"><strong>В том числе таможенные сборы (1010 / 1020):</strong></td>
+        <td class="right val">{{TOTAL_FEES_BYN}}</td>
+    </tr>
+    <tr>
+        <td colspan="4" class="right"><strong>ИТОГО ПОДЛЕЖИТ УПЛАТЕ ПО ДЕКЛАРАЦИИ (BYN):</strong></td>
+        <td class="right val">{{TOTAL_PAYMENTS_BYN}}</td>
+    </tr>
+</table>
+
+<table>
+    <tr>
+        <td style="width: 50%;">
+            <span class="box-num">54 Место и дата / Декларант</span>
+            <div class="val">{{DECLARANT_NAME}}</div>
+            <div>Дата создания: {{CREATED_AT}} | Дата подачи: {{SUBMITTED_AT}}</div>
+        </td>
+        <td style="width: 50%;">
+            <span class="box-num">D Таможенный контроль (Решение инспектора)</span>
+            <div class="val">Статус: {{STATUS_NAME}}</div>
+            <div>Инспектор: {{INSPECTOR_NAME}} ({{DECIDED_AT}})</div>
+            <div>Примечание: {{INSPECTOR_COMMENT}}</div>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
