@@ -16,6 +16,9 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import by.bsuir.customs.client.ui.declarant.DeclarantMainView;
 import by.bsuir.customs.common.enums.Role;
+import by.bsuir.customs.client.ui.admin.AdminMainView;
+import by.bsuir.customs.client.ui.declarant.DeclarantMainView;
+import by.bsuir.customs.client.ui.inspector.InspectorMainView;
 
 import java.io.IOException;
 import java.util.Objects;
@@ -47,7 +50,8 @@ public final class SceneNavigator {
     public static void openRoleWorkspace(User user) {
         Parent workspaceRoot = switch (user.getRole()) {
             case DECLARANT -> new DeclarantMainView();
-            default -> buildTemporaryWorkspacePlaceholder(user);
+            case INSPECTOR -> new InspectorMainView();
+            case ADMIN -> new AdminMainView();
         };
         applyRoot(workspaceRoot,
                 "АИС «Таможенные сборы и ДТ» — " + user.getRole().getDisplayName() + " [" + user.getFullName() + "]",
