@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="by.bsuir.customs.client.ui.LoginController"
+           prefWidth="920" prefHeight="600" style="-fx-background-color: linear-gradient(to bottom right, #16324f, #274c77);">
+
+    <VBox maxWidth="430" maxHeight="470" spacing="14" alignment="CENTER_LEFT" styleClass="card-pane">
+        <padding>
+            <Insets top="28" right="32" bottom="28" left="32"/>
+        </padding>
+
+        <Label text="АИС «ТАМОЖЕННЫЕ СБОРЫ И ДТ»"
+               style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #16324f;"/>
+        <Label text="Расчёт величины таможенных сборов и формирование деклараций на товары (РБ / ЕАЭС)"
+               wrapText="true" style="-fx-text-fill: #5a6b7c; -fx-font-size: 12px;"/>
+
+        <Separator/>
+
+        <Label text="Логин пользователя:" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="usernameField" promptText="Например: declarant, inspector или admin"/>
+
+        <Label text="Пароль:" style="-fx-font-weight: bold;"/>
+        <PasswordField fx:id="passwordField" promptText="Введите пароль"/>
+
+        <TitledPane text="Параметры подключения к TCP-серверу" expanded="false">
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="65"/>
+                    <ColumnConstraints percentWidth="35"/>
+                </columnConstraints>
+                <Label text="Хост сервера:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label text="TCP-порт:" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <TextField fx:id="hostField" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="portField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+        </TitledPane>
+
+        <Label fx:id="statusLabel" wrapText="true" style="-fx-text-fill: #b82e2e; -fx-font-size: 12px;"/>
+
+        <Button fx:id="loginButton" text="Войти в систему" onAction="#onLoginClick"
+                maxWidth="Infinity" defaultButton="true" styleClass="btn-primary"/>
+
+        <HBox spacing="8" alignment="CENTER">
+            <Label text="Быстрый демо-вход:" style="-fx-text-fill: #6c7a89; -fx-font-size: 11px;"/>
+            <Hyperlink text="Декларант" onAction="#fillDeclarant"/>
+            <Hyperlink text="Инспектор" onAction="#fillInspector"/>
+            <Hyperlink text="Админ" onAction="#fillAdmin"/>
+        </HBox>
+    </VBox>
+</StackPane>

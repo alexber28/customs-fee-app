@@ -1,0 +1,105 @@
+.root {
+    -fx-font-family: "System", "Segoe UI", "Helvetica Neue", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6f9;
+}
+
+.top-bar {
+    -fx-background-color: #16324f;
+    -fx-padding: 12 20 12 20;
+}
+
+.top-bar-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.top-bar-subtitle {
+    -fx-text-fill: #b8cde0;
+    -fx-font-size: 12px;
+}
+
+.card-pane {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8;
+    -fx-border-color: #dce3ec;
+    -fx-border-radius: 8;
+    -fx-padding: 16;
+}
+
+.section-header {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #16324f;
+}
+
+.summary-box {
+    -fx-background-color: #edf4fc;
+    -fx-border-color: #b7d1ee;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 10 14 10 14;
+}
+
+.summary-amount {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0d47a1;
+}
+
+.btn-primary {
+    -fx-background-color: #1e5aa8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 7 15 7 15;
+    -fx-cursor: hand;
+}
+.btn-primary:hover { -fx-background-color: #164684; }
+
+.btn-success {
+    -fx-background-color: #207844;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 7 15 7 15;
+    -fx-cursor: hand;
+}
+.btn-success:hover { -fx-background-color: #185c34; }
+
+.btn-warning {
+    -fx-background-color: #c77700;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 7 15 7 15;
+    -fx-cursor: hand;
+}
+
+.btn-danger {
+    -fx-background-color: #b82e2e;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 7 15 7 15;
+    -fx-cursor: hand;
+}
+
+.btn-secondary {
+    -fx-background-color: #e4eaf1;
+    -fx-text-fill: #1c2d3f;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #d5dde6;
+    -fx-border-radius: 6;
+}
+.table-view .column-header-background {
+    -fx-background-color: #e9eef5;
+}

@@ -6,12 +6,11 @@
 --   inspector -> insp123  (5f92f6c19b58cf32bb2fb696b1f81d62d9fd0f7c61f29a2eb019582680f8c1d4)
 -- ============================================================================
 
--- 1. Пользователи (3 роли)
+-- 1. Пользователи (3 роли: точный расчёт SHA-256 средствами PostgreSQL)
 INSERT INTO users (username, password_hash, full_name, role, position_title) VALUES
-                                                                                 ('admin',     '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 'Сидоров Алексей Викторович', 'ADMIN',     'Администратор АИС'),
-                                                                                 ('declarant', 'd6f0c71ef0c88e45e4b3a2118fcb83b0def392d759c901e9d755d0e879028727', 'Иванов Иван Иванович',       'DECLARANT', 'Специалист по таможенному декларированию'),
-                                                                                 ('inspector', '5f92f6c19b58cf32bb2fb696b1f81d62d9fd0f7c61f29a2eb019582680f8c1d4', 'Петров Пётр Сергеевич',      'INSPECTOR', 'Старший инспектор отдела таможенного оформления');
-
+                                                                                 ('admin',     encode(sha256('admin123'::bytea), 'hex'), 'Сидоров Алексей Викторович', 'ADMIN',     'Администратор АИС'),
+                                                                                 ('declarant', encode(sha256('decl123'::bytea),  'hex'), 'Иванов Иван Иванович',       'DECLARANT', 'Специалист по таможенному декларированию'),
+                                                                                 ('inspector', encode(sha256('insp123'::bytea),  'hex'), 'Петров Пётр Сергеевич',      'INSPECTOR', 'Старший инспектор отдела таможенного оформления');
 -- 2. Курсы валют НБ РБ
 INSERT INTO currencies (code, numeric_code, name, scale, rate_to_byn) VALUES
                                                                           ('BYN', '933', 'Белорусский рубль', 1,   1.0000),

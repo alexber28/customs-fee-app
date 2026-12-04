@@ -11,6 +11,7 @@
     </parent>
 
     <artifactId>client</artifactId>
+    <name>Customs Client (JavaFX UI)</name>
 
     <dependencies>
         <dependency>
@@ -21,10 +22,12 @@
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
+            <version>21.0.2</version>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
+            <version>21.0.2</version>
         </dependency>
     </dependencies>
 
@@ -35,7 +38,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>by.bsuir.customs.client.ClientApp</mainClass>
+                    <mainClass>by.bsuir.customs.client.ClientMain</mainClass>
                 </configuration>
             </plugin>
         </plugins>
